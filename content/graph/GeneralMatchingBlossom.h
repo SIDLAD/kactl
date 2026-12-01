@@ -16,25 +16,28 @@
  */
 #pragma once
 
+template<class T> using V = vector<T>;
+using vb = V<bool>; using pi = pii; using vpi = V<pi>;
+
 struct MaxMatching {
 	int N; V<vi> adj;
 	V<int> mate, first; vb white; vpi label;
 	void init(int _N) { N = _N; adj = V<vi>(N+1); 
 		mate = first = vi(N+1); label = vpi(N+1); white = vb(N+1); }
-	void ae(int u, int v) { adj.at(u).pb(v), adj.at(v).pb(u); }
+	void ae(int u, int v) { adj.at(u).push_back(v), adj.at(v).push_back(u); }
 	int group(int x) { if (white[first[x]]) first[x] = group(first[x]);
 		return first[x]; }
 	void match(int p, int b) {
 		swap(b,mate[p]); if (mate[b] != p) return;
-		if (!label[p].s) mate[b] = label[p].f, match(label[p].f,b); // vertex label
-		else match(label[p].f,label[p].s), match(label[p].s,label[p].f); // edge label
+		if (!label[p].second) mate[b] = label[p].first, match(label[p].first,b); // vertex label
+		else match(label[p].first,label[p].second), match(label[p].second,label[p].first); // edge label
 	}
 	bool augment(int st) { assert(st);
 		white[st] = 1; first[st] = 0; label[st] = {0,0};
 		queue<int> q; q.push(st);
 		while (!q.empty()) {
-			int a = q.ft; q.pop(); // outer vertex
-			each(b,adj[a]) { assert(b);
+			int a = q.front(); q.pop(); // outer vertex
+			for (int b : adj[a]) { assert(b);
 				if (white[b]) { // two outer vertices, form blossom
 					int x = group(a), y = group(b), lca = 0;
 					while (x||y) {
@@ -61,8 +64,8 @@ struct MaxMatching {
 	}
 	int solve() {
 		int ans = 0;
-		FOR(st,1,N+1) if (!mate[st]) ans += augment(st);
-		FOR(st,1,N+1) if (!mate[st] && !white[st]) assert(!augment(st));
+		rep(st,1,N+1) if (!mate[st]) ans += augment(st);
+		rep(st,1,N+1) if (!mate[st] && !white[st]) assert(!augment(st));
 		return ans;
 	}
 };

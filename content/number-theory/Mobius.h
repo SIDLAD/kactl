@@ -6,7 +6,7 @@
 
 #pragma once
 
-vector<int> mobius(VALMAX)
+vector<int> mobius(VALMAX);
 mobius[1] = -1;
 for (int i = 1; i < VALMAX; i++) {
 	if (mobius[i]) {

@@ -19,7 +19,7 @@ struct SparseTable
     {
         int lgN = (int)bit_width((unsigned int)n) - 1;
         table.resize(lgN + 1,vector<int>(n));
-        range(i,0,lgN + 1)range(j,0,n - (1<<i) + 1)
+        rep(i,0,lgN + 1) rep(j,0,n - (1<<i) + 1)
         {
             if(i == 0)
                 table[i][j] = j;
