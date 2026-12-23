@@ -1,6 +1,9 @@
 /**
  *    author:  tourist
 **/
+
+#pragma once
+
 template <typename T, typename F>
 class SparseTable {
  public:
